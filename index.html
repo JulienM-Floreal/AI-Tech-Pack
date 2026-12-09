@@ -1137,6 +1137,8 @@ function render(){
   if(accFields) accFields.classList.toggle('hidden', !isAccessories);
   const dimFields=$('#dimensionsFields');
   if(dimFields) dimFields.classList.toggle('hidden', !isDimensions);
+  const liveSketch=$('#liveSketch');
+  if(liveSketch) liveSketch.classList.toggle('hidden', isDimensions);
   const side = $('#sideList');
   if(side){
     if(isFinish){
