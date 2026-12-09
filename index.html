@@ -18,7 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans
 .eyebrow{color:var(--blue);text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:1.4px}
 h1{font-size:30px;line-height:1.15;letter-spacing:-.9px;margin:6px 0 8px}
 p{color:var(--muted);margin:0}
-.steps{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:30px 0 24px}
+.steps{display:grid;grid-template-columns:repeat(9,1fr);gap:7px;margin:30px 0 24px}
 .step{min-width:0}
 .step-dot{height:6px;border-radius:999px;background:#d8e0eb;margin-bottom:8px}
 .step.active .step-dot{background:var(--blue)}
@@ -120,6 +120,14 @@ table.spec{width:100%;border-collapse:collapse;font-size:12px}
 table.spec th,table.spec td{border:1px solid #d4deea;padding:8px 8px;text-align:left;vertical-align:top}
 table.spec th{background:#0d2444;color:#fff;font-size:11px}
 table.spec td.pn{font-weight:800;background:#eef4fb}
+.routing{width:100%;max-width:520px;border-collapse:collapse;font-size:13px;margin-top:8px}
+.routing th,.routing td{border:1px solid #d4deea;padding:7px 10px;text-align:left}
+.routing th{background:#0d2444;color:#fff;font-size:11px;font-weight:700}
+.routing td:first-child{font-weight:650;color:#0d2444;background:#f7fafc}
+.routing td{text-align:center}
+.routing td:first-child{text-align:left}
+.routing input[type=number]{width:80px;padding:4px 6px;border:1px solid #e1e8f0;border-radius:6px;text-align:right;font:inherit}
+.routing input[type=checkbox]{width:16px;height:16px;cursor:pointer}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
 .chip{border:1px solid #d4deea;border-radius:10px;padding:9px 10px;background:#fff}
 .chip span{display:block;font-size:10px;font-weight:800;text-transform:uppercase;color:#7b899d}
@@ -206,6 +214,20 @@ table.spec td.pn{font-weight:800;background:#eef4fb}
           <p id="partText">Define the main body panel and its visual finish.</p>
         </div>
         <div style="display:flex;align-items:center;gap:14px">
+          <div id="sampleFamilyWrap">
+            <select data-key="sampleFamily" id="sampleFamilySelect" style="min-width:200px;padding:8px 10px;border:1px solid #e1e8f0;border-radius:8px;background:#fff;font:inherit;font-size:13px">
+              <option value="">Sample Family</option>
+              <option value="APR">APR - Approval Sample</option>
+              <option value="CNT">CNT - Counter Sample</option>
+              <option value="COL">COL - Floreal Collection</option>
+              <option value="INT">INT - Internal Sample</option>
+              <option value="LAB">LAB - Labo Sample</option>
+              <option value="MOR">MOR - Prod Order</option>
+              <option value="PRS">PRS - Photo/Press Sample</option>
+              <option value="SMN">SMN - Sales Man Sample</option>
+              <option value="SWA">SWA - Swatches</option>
+            </select>
+          </div>
           <div class="switch" role="group" aria-label="Sample or Swatch" id="sampleSwatchSwitch" style="width:180px">
             <label><input type="radio" name="sampleType" value="Sample" checked><span>Sample</span></label>
             <label><input type="radio" name="sampleType" value="Swatch"><span>Swatch</span></label>
@@ -246,7 +268,15 @@ table.spec td.pn{font-weight:800;background:#eef4fb}
             </div>
             <div class="field">
               <label>Requestor</label>
-              <input type="text" data-key="requestor" placeholder="Requestor name">
+              <input type="text" data-key="requestor" readonly style="background:#f7fafc;color:#4a5568;cursor:default" placeholder="—">
+            </div>
+            <div class="field">
+              <label>Designer</label>
+              <input type="text" data-key="designer" placeholder="Designer name">
+            </div>
+            <div class="field">
+              <label>Sample Rounds</label>
+              <input type="text" data-key="sampleRounds" placeholder="e.g. 1, 2, 3">
             </div>
           </div>
         </div>
@@ -457,18 +487,86 @@ table.spec td.pn{font-weight:800;background:#eef4fb}
           </div>
         </div>
         </div>
+        <div id="accessoriesFields" class="hidden">
+          <div class="section">
+            <div class="section-title">Accessories Detail</div>
+            <div style="overflow-x:auto">
+              <table class="routing" id="accessoriesDetailTable" style="max-width:none;min-width:700px">
+                <thead>
+                  <tr>
+                    <th style="width:60px">Seq</th>
+                    <th style="width:140px">Category</th>
+                    <th>Description</th>
+                    <th>Source</th>
+                    <th>Remarks</th>
+                  </tr>
+                </thead>
+                <tbody id="accessoriesDetailBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="section" style="margin-top:18px">
+            <div class="section-title">Accessories Definition</div>
+            <div style="overflow-x:auto">
+              <table class="routing" id="accessoriesDefTable" style="max-width:none;min-width:500px">
+                <thead>
+                  <tr>
+                    <th style="width:140px">Desc</th>
+                    <th>Value</th>
+                    <th>Additional</th>
+                  </tr>
+                </thead>
+                <tbody id="accessoriesDefBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div id="dimensionsFields" class="hidden">
+          <div class="section">
+            <div class="section-title">Dimensions</div>
+            <div style="overflow-x:auto">
+              <table class="spec" id="dimTable" style="font-size:11px;min-width:1100px"></table>
+            </div>
+          </div>
+        </div>
         <div id="finishFields" class="hidden">
           <div class="section">
             <div class="section-title">Garment finish</div>
             <div class="fields">
               <div class="field">
-                <label>Dyeing</label>
-                <select data-key="dyeing">
-                  <option>Yarn dyed · solid colour</option>
-                  <option>Piece dyed</option>
-                  <option>Melange yarn</option>
-                  <option>Garment dyed</option>
+                <label>Dyeing type</label>
+                <input type="text" data-key="dyeingType" placeholder="Dyeing type">
+              </div>
+              <div class="field">
+                <label>Dyeing colour reference</label>
+                <input type="text" data-key="dyeingColourRef" placeholder="Colour reference">
+              </div>
+              <div class="field">
+                <label>Sample Method</label>
+                <select data-key="sampleMethod">
+                  <option value="">Select</option>
+                  <option>As Per Customer Garment</option>
+                  <option>Cheapest Way</option>
+                  <option>Floreal Way</option>
+                  <option>Neat Finish All Over</option>
+                  <option>Neat Finish Visible Part</option>
                 </select>
+              </div>
+              <div class="field">
+                <label>Sample Site & Country</label>
+                <input type="text" data-key="sampleSiteCountry" placeholder="Sample site & country">
+              </div>
+              <div class="field">
+                <label>Production Country</label>
+                <input type="text" data-key="productionCountry" placeholder="Production country">
+              </div>
+              <div class="field">
+                <label>Sample Class</label>
+                <input type="text" data-key="sampleClass" placeholder="Sample class">
+              </div>
+              <div class="field">
+                <label>Sample Delivery Date</label>
+                <input type="date" data-key="sampleDeliveryDate">
               </div>
               <div class="field">
                 <label>Wet Process / Washing</label>
@@ -514,7 +612,7 @@ table.spec td.pn{font-weight:800;background:#eef4fb}
                 </select>
               </div>
               <div class="field">
-                <label>Handfeel</label>
+                <label>Handfeel Reference/Benchmark</label>
                 <select data-key="handfeel">
                   <option value="">Select</option>
                 </select>
@@ -527,7 +625,43 @@ table.spec td.pn{font-weight:800;background:#eef4fb}
                 </div>
                 <div class="hint">Applies to all garment parts.</div>
               </div>
+              <div class="field">
+                <label>Machine Code</label>
+                <select data-key="machineCode">
+                  <option value="">Select</option>
+                  <option>3.5</option>
+                  <option>5</option>
+                  <option>7</option>
+                  <option>10</option>
+                  <option>12</option>
+                </select>
+              </div>
             </div>
+          </div>
+          <div class="section" style="margin-top:18px">
+            <div class="section-title">Garment Routing</div>
+            <table class="routing" id="routingTable">
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th style="width:90px">Status</th>
+                  <th style="width:110px">Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-route="Yarn Assembly"><td>Yarn Assembly</td><td><input type="checkbox" class="route-status"></td><td><input type="number" class="route-time" step="0.01" min="0" value="0.00"></td></tr>
+                <tr data-route="Knitting Addon"><td>Knitting Addon</td><td><input type="checkbox" class="route-status"></td><td><input type="number" class="route-time" step="0.01" min="0" value="0.00"></td></tr>
+                <tr data-route="Knitting"><td>Knitting</td><td><input type="checkbox" class="route-status"></td><td><input type="number" class="route-time" step="0.01" min="0" value="0.00"></td></tr>
+                <tr data-route="Linking"><td>Linking</td><td><input type="checkbox" class="route-status"></td><td><input type="number" class="route-time" step="0.01" min="0" value="0.00"></td></tr>
+                <tr data-route="Washing"><td>Washing</td><td><input type="checkbox" class="route-status"></td><td><input type="number" class="route-time" step="0.01" min="0" value="0.00"></td></tr>
+                <tr data-route="Dyeing"><td>Dyeing</td><td><input type="checkbox" class="route-status"></td><td><input type="number" class="route-time" step="0.01" min="0" value="0.00"></td></tr>
+                <tr data-route="Print"><td>Print</td><td><input type="checkbox" class="route-status"></td><td><input type="number" class="route-time" step="0.01" min="0" value="0.00"></td></tr>
+                <tr data-route="Embroidery"><td>Embroidery</td><td><input type="checkbox" class="route-status"></td><td><input type="number" class="route-time" step="0.01" min="0" value="0.00"></td></tr>
+                <tr data-route="Embellishment"><td>Embellishment</td><td><input type="checkbox" class="route-status"></td><td><input type="number" class="route-time" step="0.01" min="0" value="0.00"></td></tr>
+                <tr data-route="Technical"><td>Technical</td><td><input type="checkbox" class="route-status"></td><td><input type="number" class="route-time" step="0.01" min="0" value="0.00"></td></tr>
+                <tr data-route="Finishing"><td>Finishing</td><td><input type="checkbox" class="route-status"></td><td><input type="number" class="route-time" step="0.01" min="0" value="0.00"></td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </form>
@@ -541,7 +675,7 @@ table.spec td.pn{font-weight:800;background:#eef4fb}
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
         <h3 style="margin:0">Live tech-pack</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn file-btn" id="uploadTechPackBtn" type="button" style="margin-top:0;padding:6px 12px;font-size:13px">Upload Tech Pack</button>
+          <button class="btn primary file-btn" id="uploadTechPackBtn" type="button" style="margin-top:0;padding:6px 12px;font-size:13px">Upload Tech Pack</button>
           <button class="btn file-btn" id="useDefaultDesignBtn" type="button" style="margin-top:0;padding:6px 12px;font-size:13px">Use default design</button>
         </div>
       </div>
@@ -565,19 +699,15 @@ table.spec td.pn{font-weight:800;background:#eef4fb}
         <div class="sketch-card">
           <div class="summary-title"><h3>Technical sketch</h3><small style="color:#7b899d" id="sketchStatus">Default diagram</small></div>
           <div class="sketch-box" id="sketchPreview"></div>
-          <input class="file-btn" id="sketchFile" type="file" accept="image/*,application/pdf,.pdf">
-          <div class="hint">Accepts PNG, JPG, WebP or PDF. Preview keeps the original proportions.</div>
-          <button class="btn primary file-btn" id="generateSketch" type="button">Generate sketch (AI Horde)</button>
+          <input id="sketchFile" type="file" accept="image/*,application/pdf,.pdf" style="display:none">
+          <button class="btn primary file-btn" id="uploadSketchBtn" type="button">Upload Tech Pack</button>
           <button class="btn file-btn" id="resetSketch" type="button">Use default design</button>
+          <div class="hint">Accepts PNG, JPG, WebP or PDF. Preview keeps the original proportions.</div>
         </div>
       </div>
 
       <div class="summary-title"><h3>Consolidated specification</h3><span>PARTS CONFIGURED</span></div>
       <table class="spec" id="specTable"></table>
-      <div class="summary-title" style="margin-top:24px"><h3>Dimensions</h3><span>CM · UP TO 6XL</span></div>
-      <div style="overflow-x:auto">
-        <table class="spec" id="dimTable" style="font-size:11px;min-width:1100px"></table>
-      </div>
       <div class="chips" id="garmentChips"></div>
       <div class="result-actions">
         <button class="btn" id="editBtn">← Edit configuration</button>
@@ -600,8 +730,9 @@ const parts=[
   {name:'Neck',kind:'part',desc:'Specify the neckline component and its comfort finish.',notes:'Neck shape, height or trim note'},
   {name:'Welt',kind:'part',desc:'Define the body hem component and its stability requirements.',notes:'Welt height, rib or finish note'},
   {name:'Cuff',kind:'part',desc:'Set the cuff construction and stretch recovery preference.',notes:'Cuff height, rib or finish note'},
-  {name:'Additional',kind:'part',desc:'Capture any other components or special sample instructions.',notes:'Labels, trims, special process or additional note'},
-  {name:'Finish',kind:'finish',desc:'Set dyeing, wash and handfeel for the whole garment.',notes:''}
+  {name:'Accessories',kind:'accessories',desc:'Add accessory lines. Seq follows as you write line by line.',notes:''},
+  {name:'Dimensions',kind:'dimensions',desc:'Enter garment dimensions and grading.',notes:''},
+  {name:'Finish',kind:'finish',desc:'Set dyeing, sample method, wash and handfeel for the whole garment.',notes:''}
 ];
 const noConstruction=new Set(['Front','Back','Neck','Welt']);
 let current=0;
@@ -620,9 +751,10 @@ const defaults={
   stitches:[''],construction:'',
   shoulder:'',armhole:'',neckShape:'',sideSeam:'',sideSeamSpecial:'',sleeveType:'',
   yarnCount:'',ends:'',otherGauge:'',otherStitch:'',
-  tension:'',dyeing:'',
+  tension:'',
   washing:'',handfeel:'',notes:'',
-  leadNo:'',season:'',customerRef:'',customerName:'',customerDept:'',requestor:'',sampleType:'Sample'
+  dyeingType:'',dyeingColourRef:'',sampleMethod:'',sampleSiteCountry:'',productionCountry:'',sampleClass:'',sampleDeliveryDate:'',machineCode:'',
+  leadNo:'',season:'',customerRef:'',customerName:'',customerDept:'',requestor:'',designer:'',sampleRounds:'',sampleType:'Sample',sampleFamily:''
 };
 const state=parts.map(()=>({...defaults, yarns:[yarnLineDefaults()], stitches:['']}));
 const $=s=>document.querySelector(s);
@@ -630,8 +762,20 @@ const ordinal=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||
 const colorLetter=i=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i]||String(i+1);
 let activeYarnIndex=-1;
 
+const swatchHidden = new Set(['Back','Sleeves','Neck']);
+function isSwatch(){ return (state[0]&&state[0].sampleType)==='Swatch'; }
+function isHidden(name){ return isSwatch() && swatchHidden.has(name); }
+function visibleIndices(){ return parts.map((p,i)=>i).filter(i=>!isHidden(parts[i].name)); }
+function nextVisible(from){ const v=visibleIndices(); const n=v.find(i=>i>from); return n==null?-1:n; }
+function prevVisible(from){ const v=visibleIndices(); const p=[...v].reverse().find(i=>i<from); return p==null?-1:p; }
 function makeSteps(){
-  $('#steps').innerHTML=parts.map((p,i)=>`<div class="step ${i===current?'active':''} ${i<current?'done':''}" data-step="${i}" style="cursor:pointer"><div class="step-dot"></div><label>${i+1}. ${p.name}</label></div>`).join('');
+  const vis=visibleIndices();
+  const total=vis.length;
+  $('#steps').style.gridTemplateColumns=`repeat(${total},1fr)`;
+  $('#steps').innerHTML=vis.map((i,n)=>{
+    const p=parts[i];
+    return `<div class="step ${i===current?'active':''} ${i<current?'done':''}" data-step="${i}" style="cursor:pointer"><div class="step-dot"></div><label>${n+1}. ${p.name}</label></div>`;
+  }).join('');
   $('#steps').querySelectorAll('.step').forEach(el=>{
     el.onclick=()=>{
       const i=parseInt(el.dataset.step,10);
@@ -759,11 +903,13 @@ function collectStitches(){
 }
 function renderStitches(){
   const list=state[current].stitches&&state[current].stitches.length?state[current].stitches:[''];
-  $('#stitchLines').innerHTML=list.map((s,i)=>`<div class="stitch-row" style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-bottom:8px">
+  const hasYarn=(state[current].yarns||[]).some(y=>y&&y.composition);
+  $('#stitchLines').innerHTML=list.map((s,i)=>`<div class="stitch-row" style="display:grid;grid-template-columns:${i===0&&hasYarn?'1fr 1fr auto':'1fr auto'};gap:8px;align-items:end;margin-bottom:8px">
     <div class="field">
       <label>${i===0?'Stitch':'Stitch '+(i+1)}</label>
       <select data-stitch>${['',...STITCHES].map(o=>`<option value="${o}" ${o===s?'selected':''}>${o||'Select…'}</option>`).join('')}</select>
     </div>
+    ${i===0&&hasYarn?`<div class="field"><label>&nbsp;</label><input type="text" readonly value="Plaited" style="background:#f7fafc;color:#4a5568;font-weight:600"></div>`:''}
     ${i>0?`<button class="btn" type="button" data-remove-stitch="${i}">Remove</button>`:'<span></span>'}
   </div>`).join('');
   $('#addStitchBtn').textContent = '+ Add '+ordinal(list.length+1)+' stitch';
@@ -773,7 +919,6 @@ function renderYarnLines(){
   const yarns=state[current].yarns||[yarnLineDefaults()];
   $('#yarnLines').innerHTML=yarns.map((y,i)=>{
     const lab=yarnLabel(y.composition);
-    const letter=colorLetter(i);
     return `<div class="yarn-line ${y.composition && !yarnHasStock((y.composition||'').split(' — ')[0])?'no-stock':''}" data-i="${i}">
       <div class="field">
         <label>${i===0?'Yarn Composition':'Yarn Composition '+(i+1)}</label>
@@ -791,7 +936,7 @@ function renderYarnLines(){
         <select data-yarn="yarnCount"></select>
       </div>
       <div class="field">
-        <label>Color ${letter}</label>
+        <label>Color</label>
         <select data-yarn="color"></select>
       </div>
       <div class="field">
@@ -853,6 +998,7 @@ function setYarn(code, desc){
   lockYarnLine(line, code);
   closeYarn();
   save();
+  renderStitches();
   updateLiveSketch();
 }
 function renderYarnList(query){
@@ -906,6 +1052,7 @@ $('#yarnLines').onclick=e=>{
     lines.splice(i,1);
     state[current].yarns=lines;
     renderYarnLines();
+    renderStitches();
   }
 };
 $('#addStitchBtn').onclick=()=>{
@@ -952,6 +1099,14 @@ document.addEventListener('change', e=>{
     const sw=e.target.closest('.switch');
     if(sw) sw.classList.toggle('auto', e.target.value==='Swatch');
     if(state[0]) state[0].sampleType=e.target.value;
+    if(isHidden(parts[current].name)){
+      const n=nextVisible(current-1);
+      current=n>=0?n:0;
+    }
+    render();
+  }
+  if(e.target && e.target.id==='sampleFamilySelect'){
+    if(state[0]) state[0].sampleFamily=e.target.value;
   }
   if(e.target && e.target.name==='finishMachine'){
     const sw=e.target.closest('.switch');
@@ -964,17 +1119,28 @@ document.addEventListener('change', e=>{
 function render(){
   const p=parts[current], d=state[current];
   const isFinish=p.kind==='finish';
+  const isAccessories=p.kind==='accessories';
+  const isDimensions=p.kind==='dimensions';
   makeSteps();
   $('#partTitle').textContent=p.name;
   $('#partText').textContent=p.desc;
-  $('#sideBadge').textContent=String(current+1).padStart(2,'0')+' · '+p.name.toUpperCase();
-  $('#partNum').textContent='STEP '+(current+1)+' OF '+parts.length;
-  $('#partFields').classList.toggle('hidden', isFinish);
+  const vis=visibleIndices();
+  const stepNum=vis.indexOf(current)+1;
+  const stepTotal=vis.length;
+  $('#sideBadge').textContent=String(stepNum).padStart(2,'0')+' · '+p.name.toUpperCase();
+  $('#partNum').textContent='STEP '+stepNum+' OF '+stepTotal;
+  const nextIdx=nextVisible(current);
+  $('#nextBtn').textContent=nextIdx<0?'Generate sample report →':'Next: '+parts[nextIdx].name+' →';
+  $('#partFields').classList.toggle('hidden', isFinish || isAccessories || isDimensions);
   $('#finishFields').classList.toggle('hidden', !isFinish);
+  const accFields=$('#accessoriesFields');
+  if(accFields) accFields.classList.toggle('hidden', !isAccessories);
+  const dimFields=$('#dimensionsFields');
+  if(dimFields) dimFields.classList.toggle('hidden', !isDimensions);
   const side = $('#sideList');
   if(side){
     if(isFinish){
-      side.innerHTML = '<li>Dyeing</li><li>Wet process / washing</li><li>Handfeel</li><li>Machine · HF or Auto</li>';
+      side.innerHTML = '<li>Dyeing type & colour reference</li><li>Sample method</li><li>Sample site & country</li><li>Production country</li><li>Sample class & delivery date</li><li>Wet process / washing</li><li>Handfeel Reference/Benchmark</li><li>Machine · HF or Auto</li><li>Garment Routing</li>';
     }else if(p.name==='Front'){
       side.innerHTML = '<li>Sample header (Lead No, Season, Customer)</li><li>Yarn composition, count, colour, stock & ends</li><li>Gauge</li><li>Stitch (add more if needed)</li><li>Armhole & Shoulder, neck, side seam</li><li>Add ons</li>';
     }else if(p.name==='Back'){
@@ -983,6 +1149,10 @@ function render(){
       side.innerHTML = '<li>Yarn composition, count, colour, stock & ends</li><li>Gauge</li><li>Stitch (add more if needed)</li><li>Neck shape</li><li>Add ons</li>';
     }else if(p.name==='Sleeves'){
       side.innerHTML = '<li>Yarn composition, count, colour, stock & ends</li><li>Gauge</li><li>Stitch (add more if needed)</li><li>Sleeve type</li><li>Add ons</li>';
+    }else if(isAccessories){
+      side.innerHTML = '<li>Accessories Detail: Seq, Category, Description, Source, Remarks</li><li>Accessories Definition: Type, Fabric, Dimension (display)</li><li>Value and Additional (free text)</li>';
+    }else if(isDimensions){
+      side.innerHTML = '<li>Dimension codes and descriptions</li><li>Grading values</li><li>Size measurements (XS to 6XL)</li>';
     }else if(!isFinish){
       side.innerHTML = '<li>Yarn composition, count, colour, stock & ends</li><li>Gauge</li><li>Stitch (add more if needed)</li><li>Add ons</li>';
     }
@@ -1019,28 +1189,45 @@ function render(){
   if(isPart) renderStitches();
   if(isRich) syncSideSeam();
   const sampleSw=$('#sampleSwatchSwitch');
+  const sampleFam=$('#sampleFamilyWrap');
   if(sampleSw){
     const st=(state[0]&&state[0].sampleType)||'Sample';
     document.querySelectorAll('input[name="sampleType"]').forEach(r=>r.checked=r.value===st);
     sampleSw.classList.toggle('auto', st==='Swatch');
-    sampleSw.style.display = p.name==='Front' ? '' : 'none';
+    const showHeader = p.name==='Front';
+    sampleSw.style.display = showHeader ? '' : 'none';
+    if(sampleFam) sampleFam.style.display = showHeader ? '' : 'none';
   }
+  const famSel=$('#sampleFamilySelect');
+  if(famSel) famSel.value=(state[0]&&state[0].sampleFamily)||'';
   const finSw=$('#finishMachineSwitch');
   if(finSw){
     const m=state[0]&&state[0].machine||'HF';
     document.querySelectorAll('input[name="finishMachine"]').forEach(r=>r.checked=r.value===m);
     finSw.classList.toggle('auto', m==='Auto');
   }
+  if(isFinish){
+    const routing=(d.routing||[]);
+    document.querySelectorAll('#routingTable tbody tr').forEach(tr=>{
+      const name=tr.dataset.route;
+      const row=routing.find(r=>r.name===name);
+      const status=tr.querySelector('.route-status');
+      const time=tr.querySelector('.route-time');
+      if(status) status.checked=!!(row&&row.status);
+      if(time) time.value=(row&&row.time)||'0.00';
+    });
+  }
+  if(isAccessories) renderAccessories();
+  if(isDimensions) renderDimensions();
   document.querySelectorAll('input[name="construction"]').forEach(r=>r.checked=r.value===d.construction);
   const show= !isFinish && !noConstruction.has(p.name);
   $('#constructionField').classList.toggle('hidden', !show);
-  $('#backBtn').disabled=current===0;
-  $('#copyGroup').classList.toggle('hidden', current===0 || isFinish);
+  $('#backBtn').disabled=prevVisible(current)<0;
+  $('#copyGroup').classList.toggle('hidden', current===0 || isFinish || isAccessories || isDimensions);
   if(current>0 && !isFinish){
     const opts = parts.map((p,i)=>i!==current && p.kind==='part' ? `<option value="${i}">${p.name}</option>` : '').join('');
     $('#copyFromSelect').innerHTML = opts || '<option value="">—</option>';
   }
-  $('#nextBtn').textContent=current===parts.length-1?'Generate sample report →':'Next: '+parts[current+1].name+' →';
   closeYarn();
   updateLiveSketch();
 }
@@ -1089,6 +1276,53 @@ document.addEventListener('input', e=>{
     updateLiveSketch();
   }
 });
+const ACCESSORY_CATEGORIES=['ADDON','DECORATION','FASTENER','LABEL','TISSUE PAPER','ZIPPER'];
+const ACCESSORY_DEFS=['Type','Fabric','Dimension'];
+function renderAccessories(){
+  const detail=$('#accessoriesDetailBody');
+  const def=$('#accessoriesDefBody');
+  if(!detail||!def) return;
+  const saved=(state[current]&&state[current].accessoriesDetail)||[];
+  detail.innerHTML=ACCESSORY_CATEGORIES.map((cat,i)=>{
+    const row=saved.find(r=>r.category===cat)||{};
+    return `<tr data-cat="${cat}">
+      <td style="text-align:center;font-weight:700;background:#f7fafc">${i+1}</td>
+      <td style="font-weight:650;background:#f7fafc">${cat}</td>
+      <td><input type="text" class="acc-desc" value="${(row.description||'').replace(/"/g,'"')}" style="width:100%;padding:4px 6px;border:1px solid #e1e8f0;border-radius:6px"></td>
+      <td><input type="text" class="acc-source" value="${(row.source||'').replace(/"/g,'"')}" style="width:100%;padding:4px 6px;border:1px solid #e1e8f0;border-radius:6px"></td>
+      <td><input type="text" class="acc-remarks" value="${(row.remarks||'').replace(/"/g,'"')}" style="width:100%;padding:4px 6px;border:1px solid #e1e8f0;border-radius:6px"></td>
+    </tr>`;
+  }).join('');
+  const savedDef=(state[current]&&state[current].accessoriesDef)||[];
+  def.innerHTML=ACCESSORY_DEFS.map(d=>{
+    const row=savedDef.find(r=>r.desc===d)||{};
+    return `<tr data-desc="${d}">
+      <td style="font-weight:650;background:#f7fafc">${d}</td>
+      <td><input type="text" class="acc-value" value="${(row.value||'').replace(/"/g,'"')}" style="width:100%;padding:4px 6px;border:1px solid #e1e8f0;border-radius:6px"></td>
+      <td><input type="text" class="acc-additional" value="${(row.additional||'').replace(/"/g,'"')}" style="width:100%;padding:4px 6px;border:1px solid #e1e8f0;border-radius:6px"></td>
+    </tr>`;
+  }).join('');
+}
+function collectAccessories(){
+  const detail=[];
+  document.querySelectorAll('#accessoriesDetailBody tr').forEach(tr=>{
+    detail.push({
+      category:tr.dataset.cat,
+      description:tr.querySelector('.acc-desc')?.value||'',
+      source:tr.querySelector('.acc-source')?.value||'',
+      remarks:tr.querySelector('.acc-remarks')?.value||''
+    });
+  });
+  const def=[];
+  document.querySelectorAll('#accessoriesDefBody tr').forEach(tr=>{
+    def.push({
+      desc:tr.dataset.desc,
+      value:tr.querySelector('.acc-value')?.value||'',
+      additional:tr.querySelector('.acc-additional')?.value||''
+    });
+  });
+  return {detail, def};
+}
 function save(){
   document.querySelectorAll('#partForm [data-key]').forEach(el=>{
     if(el.matches('select,textarea,input') && !el.closest('.toggle-row')) state[current][el.dataset.key]=el.value;
@@ -1106,14 +1340,34 @@ function save(){
   if(finMachine && parts[current].kind==='finish'){
     state.forEach(s=>{ if(s) s.machine=finMachine.value; });
   }
+  if(parts[current].kind==='finish'){
+    const routing=[];
+    document.querySelectorAll('#routingTable tbody tr').forEach(tr=>{
+      const name=tr.dataset.route;
+      const status=tr.querySelector('.route-status');
+      const time=tr.querySelector('.route-time');
+      routing.push({name, status:!!(status&&status.checked), time:time?time.value:'0.00'});
+    });
+    state[current].routing=routing;
+  }
+  if(parts[current].kind==='accessories'){
+    const acc=collectAccessories();
+    state[current].accessoriesDetail=acc.detail;
+    state[current].accessoriesDef=acc.def;
+  }
   if(parts[current].kind==='finish' || noConstruction.has(parts[current].name)) state[current].construction='';
 }
 $('#nextBtn').onclick=()=>{
   save();
   if(!validateFrontYarns()) return;
-  if(current<parts.length-1){current++;render()} else showResult()
+  const n=nextVisible(current);
+  if(n>=0){current=n;render()} else showResult()
 };
-$('#backBtn').onclick=()=>{save(); if(current>0){current--;render()}};
+$('#backBtn').onclick=()=>{
+  save();
+  const p=prevVisible(current);
+  if(p>=0){current=p;render()}
+};
 $('#copyPrevBtn').onclick=()=>{
   const from = parseInt($('#copyFromSelect').value, 10);
   if(isNaN(from) || from===current) return;
@@ -1130,9 +1384,38 @@ $('#editBtn').onclick=()=>{
   render();
   window.scrollTo({top:0,behavior:'smooth'});
 };
+function renderDimensions(){
+  const table=$('#dimTable');
+  if(!table) return;
+  const sizes = ['XXXS','XXS','XS','S','M','L','XL','XXL','XXXL','4XL','5XL','6XL'];
+  const dimRows = [
+    {code:'A', desc:'panel length', remark:''},
+    {code:'A1', desc:'panel width', remark:''},
+    {code:'AA1', desc:'welt', remark:'1x1 rib single'},
+    {code:'B', desc:'sleeve length', remark:''},
+    {code:'B1', desc:'cuff width', remark:''},
+    {code:'C', desc:'neck width', remark:''},
+    {code:'C1', desc:'neck depth', remark:''},
+    {code:'D', desc:'shoulder width', remark:''},
+    {code:'E', desc:'armhole depth', remark:''}
+  ];
+  const sizeHead = sizes.map(s=>`<th style="background:#e8f5e0;color:#1a3a1a;min-width:48px">${s}</th>`).join('');
+  const dimBody = dimRows.map(r=>`<tr>
+    <td style="font-weight:700;background:#e0f4ff">${r.code}</td>
+    <td style="background:#e0f4ff;min-width:160px"><input type="text" value="${r.desc}" style="border:0;background:transparent;width:100%;font:inherit;min-width:150px"></td>
+    <td style="min-width:160px"><input type="text" value="${r.remark}" style="border:0;background:transparent;width:100%;font:inherit;min-width:150px"></td>
+    <td style="min-width:70px"><input type="text" value="0.00" style="border:0;width:60px;text-align:center;font:inherit"></td>
+    <td style="min-width:70px"><input type="text" value="0.00" style="border:0;width:60px;text-align:center;font:inherit"></td>
+    <td style="min-width:70px"><input type="text" value="0.00" style="border:0;width:60px;text-align:center;font:inherit"></td>
+    ${sizes.map(()=>`<td style="background:#fde8f0"><input type="text" value="0.00" style="border:0;background:transparent;width:44px;text-align:center;font:inherit"></td>`).join('')}
+  </tr>`).join('');
+  table.innerHTML = `<thead><tr>
+    <th>Code</th><th style="min-width:160px">Description</th><th style="min-width:160px">Remark</th><th>Grading</th><th>-</th><th>+</th>${sizeHead}
+  </tr></thead><tbody>${dimBody}</tbody>`;
+}
 function showResult(){
   save();
-  const garmentParts=parts.filter(p=>p.kind==='part');
+  const garmentParts=parts.filter(p=>p.kind==='part' && !isHidden(p.name));
   const finish=state[parts.findIndex(p=>p.kind==='finish')]||state[0];
   const rows=garmentParts.map((p,i)=>{
     const d=state[i];
@@ -1141,7 +1424,7 @@ function showResult(){
     const stitch=stitchList.map((s,n)=>n===0?s:`Stitch ${n+1}: ${s}`).join('<br>');
     const constr=noConstruction.has(p.name)?'—':(d.construction||'—');
     const yarns=(d.yarns&&d.yarns.length?d.yarns:[yarnLineDefaults()]);
-    const yarnCell=yarns.map((y,n)=>`<div><b>Comp ${n+1}</b> ${(y.composition||'—').replace(/</g,'<')}<br><small>Color ${colorLetter(n)} · ${y.color||'—'} · Stock ${y.stock||'—'} · Ends ${y.ends||'—'}</small></div>`).join('<div style="height:6px"></div>');
+    const yarnCell=yarns.map((y,n)=>`<div><b>Comp ${n+1}</b> ${(y.composition||'—').replace(/</g,'<')}<br><small>Color ${y.color||'—'} · Stock ${y.stock||'—'} · Ends ${y.ends||'—'}</small></div>`).join('<div style="height:6px"></div>');
     const countCell=yarns.map(y=>y.yarnCount||'—').join('<br>');
     const endsCell=yarns.map(y=>y.ends||'—').join('<br>');
     return `<tr>
@@ -1166,38 +1449,21 @@ function showResult(){
   </tr></thead><tbody>${rows}</tbody>`;
   const esc=s=>String(s||'—').replace(/</g,'<');
   $('#garmentChips').innerHTML=`
-    <div class="chip"><span>Dyeing</span><b>${finish.dyeing}</b></div>
-    <div class="chip"><span>Wash</span><b>${finish.washing}</b></div>
-    <div class="chip"><span>Handfeel</span><b>${finish.handfeel}</b></div>`;
+    <div class="chip"><span>Dyeing type</span><b>${finish.dyeingType||'—'}</b></div>
+    <div class="chip"><span>Dyeing colour ref</span><b>${finish.dyeingColourRef||'—'}</b></div>
+    <div class="chip"><span>Sample method</span><b>${finish.sampleMethod||'—'}</b></div>
+    <div class="chip"><span>Sample site & country</span><b>${finish.sampleSiteCountry||'—'}</b></div>
+    <div class="chip"><span>Production country</span><b>${finish.productionCountry||'—'}</b></div>
+    <div class="chip"><span>Sample class</span><b>${finish.sampleClass||'—'}</b></div>
+    <div class="chip"><span>Delivery date</span><b>${finish.sampleDeliveryDate||'—'}</b></div>
+    <div class="chip"><span>Wash</span><b>${finish.washing||'—'}</b></div>
+    <div class="chip"><span>Handfeel Reference/Benchmark</span><b>${finish.handfeel||'—'}</b></div>
+    <div class="chip"><span>Machine Code</span><b>${finish.machineCode||'—'}</b></div>
+    ${(finish.routing||[]).filter(r=>r.status).map(r=>`<div class="chip"><span>${r.name}</span><b>${r.time||'0.00'}</b></div>`).join('')}`;
   $('#wizard').classList.add('hidden');
   $('#intro').classList.add('hidden');
   $('#steps').classList.add('hidden');
   $('#result').classList.remove('hidden');
-  const sizes = ['XXXS','XXS','XS','S','M','L','XL','XXL','XXXL','4XL','5XL','6XL'];
-  const dimRows = [
-    {code:'A', desc:'panel length', remark:''},
-    {code:'A1', desc:'panel width', remark:''},
-    {code:'AA1', desc:'welt', remark:'1x1 rib single'},
-    {code:'B', desc:'sleeve length', remark:''},
-    {code:'B1', desc:'cuff width', remark:''},
-    {code:'C', desc:'neck width', remark:''},
-    {code:'C1', desc:'neck depth', remark:''},
-    {code:'D', desc:'shoulder width', remark:''},
-    {code:'E', desc:'armhole depth', remark:''}
-  ];
-  const sizeHead = sizes.map(s=>`<th style="background:#e8f5e0;color:#1a3a1a;min-width:48px">${s}</th>`).join('');
-  const dimBody = dimRows.map(r=>`<tr>
-    <td style="font-weight:700;background:#e0f4ff">${r.code}</td>
-    <td style="background:#e0f4ff"><input type="text" value="${r.desc}" style="border:0;background:transparent;width:100%;font:inherit"></td>
-    <td><input type="text" value="${r.remark}" style="border:0;background:transparent;width:100%;font:inherit"></td>
-    <td><input type="text" value="0.00" style="border:0;width:40px;text-align:center;font:inherit"></td>
-    <td><input type="text" value="0.00" style="border:0;width:40px;text-align:center;font:inherit"></td>
-    <td><input type="text" value="0.00" style="border:0;width:40px;text-align:center;font:inherit"></td>
-    ${sizes.map(()=>`<td style="background:#fde8f0"><input type="text" value="0.00" style="border:0;background:transparent;width:44px;text-align:center;font:inherit"></td>`).join('')}
-  </tr>`).join('');
-  $('#dimTable').innerHTML = `<thead><tr>
-    <th>Code</th><th>Description</th><th>Remark</th><th>Grading</th><th>-</th><th>+</th>${sizeHead}
-  </tr></thead><tbody>${dimBody}</tbody>`;
   showDefaultSketch();
   if(window.uploadedTechPack && uploadedTechPackUrl){
     const preview = $('#sketchPreview');
@@ -1428,7 +1694,7 @@ function labeledSketch(){
 }
 
 let technicalFlatRenderSerial=0;
-function improvedLabeledSketch(){
+function improvedLabeledSketch(includeSpec=true){
   const renderKey=`technicalFlat${++technicalFlatRenderSerial}`;
   const findPart = name => state[parts.findIndex(p=>p.name===name)] || {};
   const front = findPart('Front');
@@ -1437,7 +1703,7 @@ function improvedLabeledSketch(){
   const neckPart = findPart('Neck');
   const welt = findPart('Welt');
   const cuff = findPart('Cuff');
-  const additional = findPart('Additional');
+  const additional = findPart('Addon');
   const esc = value => String(value==null?'':value)
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const firstStitch = part => ((part.stitches||[]).filter(Boolean)[0] || '').trim();
@@ -1606,7 +1872,6 @@ function improvedLabeledSketch(){
   if(!neckSet) pending.push('Neck');
   if(!weltSet) pending.push('Welt');
   if(!cuffSet) pending.push('Cuffs');
-  if(!hasPartData(additional)) pending.push('Additional');
   const summary = (label, stitch, colour) => {
     const s=String(stitch||'').trim();
     if(!s && !colour.code) return label;
@@ -1671,8 +1936,8 @@ function improvedLabeledSketch(){
     }else if(name==='cuff' || name==='cuffs'){
       const c=constructionSummary(part,'Cuff');
       if(c) lines.push(c);
-    }else if(name==='additional'){
-      const c=constructionSummary(part,'Additional');
+    }else if(name==='additional' || name==='addon'){
+      const c=constructionSummary(part,'Addon');
       if(c) lines.push(c);
     }
     if(part.notes) lines.push(`NOTE: ${trunc(part.notes,30)}`);
@@ -1689,7 +1954,7 @@ function improvedLabeledSketch(){
     return out;
   };
 
-  return `<svg viewBox="0 0 980 900" role="img" aria-label="Front and back proportional technical flat with complete specifications for front, back, sleeves, neck, welt, cuffs and additional details. Dotted outlines require a user selection; solid outlines are selected.">
+  return `<svg viewBox="0 0 980 ${includeSpec?900:560}" role="img" aria-label="Front and back proportional technical flat. Dotted outlines require a user selection; solid outlines are selected.">
     <style>
       .component,.detail{stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
       .component{stroke-width:1.65}.detail{fill:none;stroke-width:1.25}
@@ -1756,7 +2021,7 @@ function improvedLabeledSketch(){
         <path d="M1 0.4 Q3 1.6 5 0.4" fill="none" stroke="#1e293b" stroke-width=".35" opacity=".45"/>
       </pattern>
     </defs>
-    <rect width="980" height="828" fill="#fff"/>
+    <rect width="980" height="${includeSpec?900:560}" fill="#fff"/>
     <text x="490" y="30" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="850" fill="#0f172a">TECHNICAL FLAT · PROPORTIONAL GUIDE</text>
     <line x1="290" y1="42" x2="690" y2="42" stroke="#0f172a" stroke-width="1.5"/>
     <g transform="translate(490 62)">
@@ -1783,31 +2048,26 @@ function improvedLabeledSketch(){
       <text x="690" y="512" text-anchor="middle" class="view-label">BACK</text>
       <text x="690" y="540" text-anchor="middle" class="orientation">← WEARER'S LEFT · WEARER'S RIGHT →</text>
     </g>
-    <g transform="translate(20 560)">
+    ${includeSpec?`<g transform="translate(20 560)">
       <rect width="940" height="300" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
       <line x1="310" y1="0" x2="310" y2="150" stroke="#cbd5e1"/>
       <line x1="620" y1="0" x2="620" y2="150" stroke="#cbd5e1"/>
       <line x1="0" y1="150" x2="940" y2="150" stroke="#cbd5e1"/>
-
       ${renderBlock('FRONT',front,firstStitch(front),frontColour,16,20)}
       ${renderBlock('BACK',back,firstStitch(back),backColour,326,20)}
       ${renderBlock('SLEEVES',sleeves,sleeveStitch,sleeveColour,636,20)}
-
-      <line x1="235" y1="150" x2="235" y2="268" stroke="#cbd5e1"/>
-      <line x1="470" y1="150" x2="470" y2="268" stroke="#cbd5e1"/>
-      <line x1="705" y1="150" x2="705" y2="268" stroke="#cbd5e1"/>
+      <line x1="310" y1="150" x2="310" y2="268" stroke="#cbd5e1"/>
+      <line x1="620" y1="150" x2="620" y2="268" stroke="#cbd5e1"/>
       ${renderBlock('NECK',neckPart,neckStitch,neckColour,16,166)}
-      ${renderBlock('WELT',welt,weltStitch,weltColour,251,166)}
-      ${renderBlock('CUFFS',cuff,cuffStitch,cuffColour,486,166)}
-      ${renderBlock('ADDITIONAL',additional,additionalStitch,additionalColour,721,166)}
-
+      ${renderBlock('WELT',welt,weltStitch,weltColour,326,166)}
+      ${renderBlock('CUFFS',cuff,cuffStitch,cuffColour,636,166)}
       <text x="924" y="289" text-anchor="end" class="spec-note">${pending.length?'CONFIRM: '+esc(pending.join(' · ')).toUpperCase():'ALL DISPLAYED COMPONENTS SELECTED'}</text>
-    </g>
+    </g>`:''}
   </svg>`;
 }
 
 function showDefaultSketch(){
-  $('#sketchPreview').innerHTML=improvedLabeledSketch();
+  $('#sketchPreview').innerHTML=improvedLabeledSketch(false);
   $('#sketchStatus').textContent='Labeled diagram';
   $('#sketchFile').value='';
 }
@@ -1922,7 +2182,7 @@ async function generateSketch(){
     btn.disabled = false;
   }
 }
-$('#generateSketch').onclick = generateSketch;
+$('#uploadSketchBtn').onclick=()=>$('#sketchFile').click();
 $('#resetSketch').onclick=()=>{
   clearLiveUpload();
   showDefaultSketch();
